@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Clash: Arena Battle</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #0f172a;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+        #game-container {
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid #334155;
+        }
+        canvas {
+            display: block;
+            background: #1e293b;
+        }
+        .ui-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(5px);
+        }
+        .hidden {
+            display: none !important;
+        }
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #38bdf8;
+            color: #f8fafc;
+        }
+        p {
+            font-size: 1.1rem;
+            color: #94a3b8;
+            margin-bottom: 25px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 15px;
+        }
+        button {
+            padding: 12px 28px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #fff;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.6);
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+        }
+        .controls-info {
+            margin-top: 20px;
+            background: rgba(30, 41, 59, 0.7);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            text-align: center;
+            border: 1px solid #334155;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="game-container">
+        <canvas id="gameCanvas" width="800" height="450"></canvas>
+        
+        <!-- Menu Utama -->
+        <div id="main-menu" class="ui-overlay">
+            <h1>PIXEL CLASH</h1>
+            <p>Game Pertarungan Arena 2D</p>
+            <div class="btn-group">
+                <button id="btn-vs-cpu">vs Computer (1P)</button>
+                <button id="btn-vs-player">Berdua (2P)</button>
+            </div>
+            <div class="controls-info">
+                <strong>Kontrol:</strong><br>
+                P1: [A][D] Jalan | [W] Lompat | [F] Serang<br>
+                P2 / CPU: [Panah] Jalan | [Atas] Lompat | [Enter] Serang
+            </div>
+        </div>
+
+        <!-- Menu Game Over / Menang -->
+        <div id="game-over-menu" class="ui-overlay hidden">
+            <h1 id="winner-title">Pemain 1 Menang!</h1>
+            <p id="sub-title">Selamat!</p>
+            <div class="btn-group">
+                <button id="btn-restart">Main Lagi</button>
+                <button id="btn-menu">Menu Utama</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
